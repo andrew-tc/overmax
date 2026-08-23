@@ -6,7 +6,7 @@ Protocol: overmax-recommend/1
 Recommends patterns that share the current pattern's official in-game level
 (DJ POWER) rather than V-Archive's community floor rating. SC and NM/HD/MX
 use independent 1-15 level scales that DJ POWER only treats as equivalent at
-five points (SC1=NHM11, SC3=12, SC5=13, SC7=14, SC8=15); other SC levels have
+four points (SC2=NHM12, SC4=13, SC6=14, SC8=15); other SC levels have
 no defined NHM equivalent and are kept isolated. This mirrors the level-based
 recommendation logic previously explored in the fork's own Recommender
 (rust/overmax_data/src/service/recommend.rs on feat/recommend-by-level),
@@ -29,7 +29,7 @@ from urllib.parse import urlparse, parse_qs
 
 MODES = ["4B", "5B", "6B", "8B"]
 DIFFICULTIES = ["NM", "HD", "MX", "SC"]
-SC_TO_NHM_BRIDGE = {1: 11, 3: 12, 5: 13, 7: 14, 8: 15}
+SC_TO_NHM_BRIDGE = {2: 12, 4: 13, 6: 14, 8: 15}
 
 # The overmax-recommend/1 protocol has no floor_range/same_mode_only request
 # params, so the provider owns these choices. Matches the fixed call-site
@@ -40,7 +40,7 @@ MAX_RESULTS = 6
 
 def dj_power_group(diff, level):
     """(group, value): NM/HD/MX always share the 1-15 "BRIDGED" scale. SC only
-    joins it at the 5 known equivalence points; other SC levels are isolated
+    joins it at the 4 known equivalence points; other SC levels are isolated
     into "SC_ONLY" since they have no defined NHM counterpart."""
     if diff == "SC":
         bridged = SC_TO_NHM_BRIDGE.get(level)
